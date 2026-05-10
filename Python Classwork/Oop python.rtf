@@ -1,0 +1,280 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2865
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 HelveticaNeue;\f1\fnil\fcharset0 Menlo-Regular;\f2\fswiss\fcharset0 Helvetica;
+\f3\fmodern\fcharset0 Courier;\f4\fswiss\fcharset0 ArialMT;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc0\levelnfcn0\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{decimal\}}{\leveltext\leveltemplateid1\'01\'00;}{\levelnumbers\'01;}\fi-360\li720\lin720 }{\listname ;}\listid1}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}}
+\paperw11900\paperh16840\margl1440\margr1440\vieww15860\viewh14660\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs36 \cf0 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 Object Oriented Programming \
+
+\fs24 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 \
+\pard\pardeftab720\partightenfactor0
+
+\fs28 \cf0 Almost everything in Python is an object, with its properties and methods.\
+A Class is like an object constructor, or a "blueprint" for creating objects.
+\fs24 \
+\
+
+\fs28 Class Creation\
+
+\fs24 \
+\pard\pardeftab720\partightenfactor0
+
+\f1\fs26 \cf0 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 class MyClass:\
+\'a0 x = 5
+\fs30 \
+\pard\pardeftab720\partightenfactor0
+
+\fs28 \cf0 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 \
+
+\f2 Object Creation \
+
+\f1\fs30 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 \
+\pard\pardeftab720\partightenfactor0
+
+\fs26 \cf0 p1 = MyClass()\
+print(p1.x)\
+\pard\pardeftab720\partightenfactor0
+
+\fs30 \cf0 \
+
+\f2 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 Object deletion\
+\
+\pard\pardeftab720\partightenfactor0
+
+\f1\fs26 \cf0 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 del p1
+\fs30 \
+ \
+\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f2\fs36 \cf0 \shad\shadx60\shady-60\shadr0\shado85 \shadc0  __init__ 
+\fs28 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 \
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 The purpose of the __init__() method is to assign initial value to object properties. It is a \AppleHighlight-1 constructor\AppleHighlight0   it runs automatically during the creation of a new object of a class is created. Eg \
+
+\f3 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 def __init__(self, name, age):\
+        self.name = name\
+        self.age = age
+\f0 \
+\AppleHighlight-1 \AppleHilightClrSch-2 Default Parameters\AppleHighlight0 \AppleHilightClrSch0  in __init__ can be created as followes, they can be altered later in during object creation by assigning those variable different values\
+\
+
+\f3 class Dog:\
+    def __init__(self, name, breed="Mixed", age=1):\
+        self.name = name\
+        self.breed = breed\
+        self.age = age\
+\
+d1 = Dog("Buddy")\
+d2 = Dog("Max", "Golden Retriever", 5)
+\f0 \
+\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 Output\
+
+\f3 Buddy Mixed 1\
+Max Golden Retriever 5
+\f0 \
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 \
+\AppleHighlight-1 \AppleHilightClrSch-2 Inheritance\AppleHighlight0 \AppleHilightClrSch0  allows the child class to have the same __init__ methods as the parent class\
+\
+
+\f3 \AppleHighlight-1 \AppleHilightClrSch-5 class\AppleHighlight0 \AppleHilightClrSch0  A:\
+    \AppleHighlight-1 \AppleHilightClrSch-5 def\AppleHighlight0 \AppleHilightClrSch0  __init__(self):\
+        print("A init called")\
+\
+\AppleHighlight-1 \AppleHilightClrSch-5 class\AppleHighlight0 \AppleHilightClrSch0  B(A):\
+    \AppleHighlight-1 \AppleHilightClrSch-5 def\AppleHighlight0 \AppleHilightClrSch0  __init__(self):\
+        super().__init__()   # Call parent __init__\
+        print("B init called")\
+\
+obj = B()\
+
+\f0 \
+Output\
+
+\f3 A init called\
+B init called
+\f0 \
+
+\fs24 \
+\
+
+\fs28 The self parameter represent/ is a reference to the current instance of a class
+\fs24 \
+\pard\pardeftab720\sa383\partightenfactor0
+
+\fs28 \cf0 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 Without 
+\f1 self
+\f0 , Python would not know which object's properties you want to access.
+\f4  
+\f0 The 
+\f1 self
+\f0  parameter links the method to the specific object:\
+You can also call other methods within the class using 
+\f1 self
+\f0 :
+\f3 \
+\pard\pardeftab720\partightenfactor0
+\cf0 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 class Person:\
+\'a0 def __init__(self, name):\
+\'a0\'a0\'a0 self.name = name\
+\
+\'a0 def greet(self):\
+\'a0\'a0\'a0 return "Hello, " + self.name\
+\
+\'a0 def welcome(self):\
+\'a0\'a0\'a0 message = self.greet()\
+\'a0\'a0\'a0 print(message + "! Welcome to our website.")\
+\
+p1 = Person("Tobias")\
+p1.welcome()\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 \
+\
+\pard\pardeftab720\partightenfactor0
+
+\f3\fs28 \cf0 TASK 1\
+
+\f0\fs24 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\partightenfactor0
+\ls1\ilvl0\cf0 {\listtext	1	}Create a class called Person\
+{\listtext	2	}Add an __init__ method that takes name and age as parameters\
+{\listtext	3	}Add a method called greet that prints "Hello, my name is " followed by the name\
+{\listtext	4	}Create an object p1 of the class with name "John" and age 36\
+{\listtext	5	}Call the greet method on p1
+\f2 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 \
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 \
+# Create a class\
+
+\f3\fs28 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 class Person:\
+    def __init__(self, name, age):\
+        self.name = name\
+        self.age = age\
+\
+    def greet(self):\
+         print(f"Hello, my name is \{self.name\}")
+\f2\fs24 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 \
+\
+\
+# Create an object\
+
+\f3\fs28 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 p1 = Person("John", 36)
+\f2\fs24 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 \
+\
+# Call the greet method\
+
+\f3\fs28 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 p1.greet()
+\f2\fs24 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 \
+\
+
+\fs28 Output
+\fs24 \
+\pard\pardeftab720\partightenfactor0
+
+\f3\fs32 \cf0 Hello, my name is John\
+\
+\pard\pardeftab720\partightenfactor0
+
+\fs28 \cf0 TASK 2\
+\
+# Create the Dog class\
+class Dog:\
+    def __init__(self, name, age):\
+        self.name = name\
+        self.age = age\
+\
+    def bark(self):\
+        print(f"\{self.name\} says Woof!")\
+# Create an object\
+d1 = Dog("Buddy", 3)\
+\
+# Call the bark method\
+d1.bark()
+\fs32 \
+\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f2\fs28 \cf0 Output
+\f3\fs32 \
+\pard\pardeftab720\partightenfactor0
+
+\fs28 \cf0 Buddy says Woof!\
+\
+\
+\
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs36 \cf0 Class Properties \
+\pard\pardeftab720\partightenfactor0
+
+\fs28 \cf0 You can access object properties using dot notation e.g  
+\f3 d1.bark()
+\f0\fs32 \
+
+\fs28 You can modify the value of properties on objects, by accessing the property then equating it to a different value\
+\
+\pard\pardeftab720\partightenfactor0
+
+\f3 \cf0 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 p1 = Person("Tobias", 25)\
+\
+p1.age = 26\
+\
+
+\f0 You can delete properties from objects\
+\pard\pardeftab720\partightenfactor0
+
+\f3\fs30 \cf0 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 del p1.age\
+\
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs28 \cf0 \shad\shadx60\shady-60\shadr0\shado85 \shadc0 \
+Properties defined inside __init__() belong to each object (instance properties).\
+Properties defined outside methods belong to the class itself (class properties) and are shared by all objects:\
+\
+
+\f3 class Person:\
+\'a0 species = "Human" # Class property\
+\
+\'a0 def __init__(self, name):\
+\'a0\'a0\'a0 self.name = name # Instance property\
+\
+p1 = Person("Emil")\
+p2 = Person("Tobias")\
+\
+
+\f0 Class properties can be accessed and modified same way as object properties using the dot modifier and equating to a different value\
+
+\f3 \
+\
+class Person:\
+	lastname = \'93Ale\'94\
+	\
+	def __init__(self, name):\
+\'a0\'a0\'a0 self.name = name\
+\
+p1 = Person("Linus")\
+p2 = Person("Emil")\
+\
+Person.lastname = "Refsnes"\
+\
+
+\f0 New properties can be added a similar way
+\f3 \
+\
+class Person:\
+\'a0 def __init__(self, name):\
+\'a0\'a0\'a0 self.name = name\
+\
+p1 = Person("Tobias")\
+\
+p1.age = 25\
+p1.city = "Oslo"\
+}

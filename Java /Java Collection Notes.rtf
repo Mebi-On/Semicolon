@@ -1,0 +1,287 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2865
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 Menlo-Bold;\f1\fnil\fcharset0 Menlo-Regular;}
+{\colortbl;\red255\green255\blue255;\red174\green176\blue183;\red19\green20\blue21;}
+{\*\expandedcolortbl;;\csgenericrgb\c68235\c69020\c71765;\csgenericrgb\c7451\c7843\c8235;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww20300\viewh11140\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\b\fs36 \cf0 \ul \ulc0 JAVA COLLECTIONS NOTES
+\f1\b0\fs24 \ulnone \
+\
+\
+
+\f0\b\fs28 STACK
+\f1\b0\fs24 \
+\
+
+\f0\b Creation:\
+
+\f1\b0\fs26 import java.util.Stack;\cf2 \cb3 \
+
+\f0\b\fs24 \cf0 \cb1 \
+
+\f1\b0 Stack<Integer> stack = new Stack<>();\
+\
+
+\f0\b Description
+\f1\b0 :\
+- LIFO (Last In First Out)\
+- Last element added is first removed\
+\
+
+\f0\b Methods
+\f1\b0 :\
+push(element)\
+pop()\
+peek()\
+empty()\
+search(element)\
+\
+
+\f0\b Edge Cases:
+\f1\b0 \
+- pop() on empty \uc0\u8594  EmptyStackException\
+- peek() on empty \uc0\u8594  Exception\
+- search() returns position from TOP (1-based)\
+\
+\
+
+\fs28 \
+
+\f0\b LIST
+\f1\b0  
+\fs24 \
+\
+
+\f0\b Creation:\
+
+\f1\b0 import java.util.List;\
+import java.util.ArrayList;\
+\
+List<Integer> list = new ArrayList<>();\
+\
+
+\f0\b Description:
+\f1\b0 \
+- Ordered collection\
+- Allows duplicates\
+- Index-based access\
+\
+\pard\pardeftab720\partightenfactor0
+\cf0 \expnd0\expndtw0\kerning0
+Adding:\
+add(element)\
+add(index, element)\
+addAll(collection)\
+\
+Accessing:\
+get(index)\
+\
+Updating:\
+set(index, element)\
+\
+Removing:\
+remove(index)\
+remove(Object element)\
+clear()\
+\
+Searching:\
+contains(element)\
+indexOf(element)\
+lastIndexOf(element)\
+\
+Size / State:\
+size()\
+isEmpty()\
+\
+Iteration:\
+for (int num : list)\
+iterator()\
+\
+--------------------------------\
+ADVANCED METHODS\
+--------------------------------\
+\
+Sublist:\
+subList(start, end)\
+\
+Conversion:\
+toArray()\
+\
+Bulk Operations:\
+removeAll(collection)\
+retainAll(collection)\
+containsAll(collection)\
+\
+Sorting:\
+sort(comparator)\
+\
+Replace:\
+replaceAll(operator)\
+\
+--------------------------------\
+EDGE CASES\
+--------------------------------\
+\
+1. Invalid Index:\
+- get(-1), get(size) \uc0\u8594  IndexOutOfBoundsException\
+\
+2. Removing from Empty List:\
+- remove(0) \uc0\u8594  IndexOutOfBoundsException\
+\
+3. Null Values:\
+- Allowed in ArrayList\
+- Be careful when checking contains(null)\
+\
+4. Performance:\
+- add(index, element) \uc0\u8594  O(n)\
+- remove(index) \uc0\u8594  O(n)\
+\
+5. Duplicate Values:\
+- indexOf() returns FIRST occurrence\
+- lastIndexOf() returns LAST occurrence\
+\
+6. SubList Issues:\
+- Modifying original list affects subList and vice versa\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 \kerning1\expnd0\expndtw0 \
+\
+\
+
+\f0\b\fs28 SET 
+\f1\b0 \
+
+\fs24 Unordered (depending on the set implementation hash set is unordered) and contains unique elements\
+\
+
+\f0\b Creation:
+\f1\b0 \
+import java.util.Set;\
+import java.util.HashSet;\
+\
+Set<Integer> set = new HashSet<>();\
+\
+
+\f0\b Description:
+\f1\b0 \
+- No duplicate elements\
+- No guaranteed order (HashSet)\
+\
+
+\f0\b Methods:
+\f1\b0 \
+add(element)\
+remove(element)\
+contains(element)\
+size()\
+isEmpty()\
+clear()\
+\
+
+\f0\b Edge Cases:
+\f1\b0 \
+- Adding duplicate \uc0\u8594  ignored\
+- Only one null allowed\
+- Order not guaranteed\
+- No indexing\
+\
+\
+
+\f0\b\fs28 QUEUE \
+
+\f1\b0\fs24 FIFO -> First In First Out\
+\
+\
+
+\f0\b Creation:
+\f1\b0 \
+import java.util.Queue;\
+import java.util.LinkedList;\
+\
+Queue<Integer> queue = new LinkedList<>();\
+\
+
+\f0\b Description:
+\f1\b0 \
+- FIFO (First In First Out)\
+\
+
+\f0\b Methods:
+\f1\b0 \
+offer(element)\
+poll()\
+peek()\
+add()\
+remove()\
+element()\
+size()\
+isEmpty()\
+clear()\
+\
+
+\f0\b Edge Cases:
+\f1\b0 \
+- poll() on empty \uc0\u8594  returns null\
+- remove() on empty \uc0\u8594  throws exception\
+- add() may fail if full\
+- No index access\
+\
+\
+
+\f0\b\fs28 MAP 
+\f1\b0\fs24 \
+Collection like dictionaries in python containing key-value pairs \
+\
+
+\f0\b Creation:\
+
+\f1\b0 import java.util.Map;\
+import java.util.HashMap;\
+\
+Map<String, Integer> map = new HashMap<>();\
+\
+
+\f0\b Description:
+\f1\b0 \
+- Key-value pairs\
+- Keys must be unique\
+\
+
+\f0\b Methods:
+\f1\b0 \
+put(key, value)\
+get(key)\
+remove(key)\
+containsKey(key)\
+containsValue(value)\
+size()\
+isEmpty()\
+clear()\
+\
+
+\f0\b Edge Cases:
+\f1\b0 \
+- Duplicate key \uc0\u8594  overwrites value\
+- get() missing key \uc0\u8594  returns null\
+- Only one null key allowed\
+- Multiple null values allowed\
+\
+\
+\
+\
+
+\f0\b\fs28 INTERFACE RULE (IMPORTANT)
+\f1\b0\fs24 \
+You cannot do:\
+List<Integer> list = new List<>(); \
+\
+Always do:\
+List<Integer> list = new ArrayList<>(); \
+\
+Same applies to:\
+Set \uc0\u8594  HashSet\
+Queue \uc0\u8594  LinkedList\
+Map \uc0\u8594  HashMap\
+\
+\
+}
